@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#bc2013">
+  <meta name="description" content="Explore the wood-fired Neapolitan pizzas, seasonal menu and dining room at Forno, a neighborhood pizzeria in Williamsburg, Brooklyn.">
+  <title>Forno — Wood-Fired Pizza in Brooklyn</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/diavola.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="service.css">
+  <script src="catalog.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="service.js" defer></script>
+  <script src="pizza.js" defer></script>
+</head>
+<body>
+  <a href="#menu" class="skip">Skip to menu</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="flame" viewBox="0 0 52 60">
+        <path fill="currentColor" fill-rule="evenodd" d="M22 1c10 4 19 13 16 26 4-2 6-6 7-9 17 26-5 42-20 41C7 59-7 39 7 20c0 5 3 8 6 9C10 17 27 12 22 1Zm4 21c1 10-14 14-10 25 3 10 17 9 20-2 1-3 0-7-2-9-1 4-3 5-5 5 3-6 2-14-3-19Z"/>
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M5 7h14l1.5 13a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20Z"/><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/>
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h1m3 0h.9m3.1 0h.1M8 17h1m3 0h.9"/>
+      </symbol>
+      <symbol id="cutlery" viewBox="0 0 24 24">
+        <path d="M3.5 2v5.5C3.5 10 5 11 7 11s3.5-1 3.5-3.5V2M7 2v20M20 22V2c-3.6 2.2-5 6-5 11h5"/>
+      </symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="oven" viewBox="0 0 100 76">
+        <g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 58a45 45 0 0 1 90 0m-77 0a32 32 0 0 1 64 0M3 58h94v8H3zM18 66v6m64-6v6M50 14v11M27.5 20l7 11M11 36l11 6M72.5 20l-7 11M89 36l-11 6"/>
+          <path d="M34 52h32m-28-5c-1-4 2-8 4-9 0 3 2 4 3 4-1-5 5-7 4-12 5 2 8 6 7 11l4-4c2 3 3 8 1 10" stroke-width="3"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header id="header">
+    <div class="wrap nav-wrap">
+      <a class="logo" href="#home" aria-label="Forno home"><svg aria-hidden="true"><use href="#flame"/></svg>Forno</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit Us</a>
+        <button type="button" data-visits>My Visits</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="bag" data-cart aria-label="Open cart"><svg class="icon"><use href="#bag"/></svg><span id="bag-count">0</span></button>
+      <button type="button" class="pill book" data-book><svg class="icon"><use href="#calendar"/></svg>Book a Table</button>
+      </div>
+      <button class="hamburger" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero red" id="home" aria-label="Welcome to Forno">
+      <div class="wrap hero-wrap">
+        <div class="hero-text">
+          <h1><span>A slice of</span> <span>Naples<span class="period">.</span></span></h1>
+          <p>Hand-stretched dough, a roaring wood fire, and the taste of Naples right here in Brooklyn.</p>
+          <a class="pill yellow" href="#menu"><svg class="icon"><use href="#cutlery"/></svg>Order Online</a>
+        </div>
+        <div class="showcase" role="region" aria-label="Featured pizzas" aria-roledescription="carousel">
+          <div class="stage">
+            <div class="shadow"></div>
+            <div class="model" tabindex="0" role="group" aria-label="Hot Honey pizza. Drag to turn or use the left and right arrow keys.">
+              <img class="fallback" src="assets/diavola.webp" alt="Wood-fired pepperoni pizza with hot honey and fresh basil" fetchpriority="high" draggable="false">
+              <canvas id="pizza" width="1024" height="1024" aria-hidden="true"></canvas>
+            </div>
+            <div class="garnish leaf1" aria-hidden="true"><img src="assets/basil.webp" alt=""></div>
+            <div class="garnish leaf2" aria-hidden="true"><img src="assets/sprig.webp" alt=""></div>
+            <div class="garnish tomato" aria-hidden="true"><img src="assets/half.webp" alt=""></div>
+            <div class="garnish leaf3" aria-hidden="true"><img src="assets/basil.webp" alt=""></div>
+            <svg class="badge" viewBox="0 0 160 160" role="img" aria-label="Wood fired at 900 degrees Fahrenheit">
+              <defs>
+                <path id="badge-top" d="M24 81a56 56 0 0 1 112 0"/>
+                <path id="badge-bottom" d="M13 81a67 67 0 0 0 134 0"/>
+              </defs>
+              <path class="badge-edge" fill="currentColor"/>
+              <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <use href="#oven" x="37" y="42" width="86" height="69"/>
+              <g text-anchor="middle" fill="currentColor">
+                <text><textPath href="#badge-top" startOffset="50%">WOOD FIRED</textPath></text>
+                <text><textPath href="#badge-bottom" startOffset="50%">900°F</textPath></text>
+                <circle cx="23" cy="100" r="3.6"/><circle cx="137" cy="100" r="3.6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pizza-nav">
+            <button class="circle" data-rotate="-1" aria-label="Previous pizza"><svg class="icon"><use href="#prev"/></svg></button>
+            <span aria-live="polite" aria-atomic="true" id="pizza-name">Hot Honey</span>
+            <button class="circle" data-rotate="1" aria-label="Next pizza"><svg class="icon"><use href="#next"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="tear" aria-hidden="true"></div>
+    </section>
+    <section class="section menu wrap" id="menu">
+      <h2>Our menu</h2>
+      <div class="categories" aria-label="Menu categories" role="group">
+        <button aria-pressed="true" data-menu="pizza">Pizza</button>
+        <button aria-pressed="false" data-menu="starters">Starters</button>
+        <button aria-pressed="false" data-menu="desserts">Desserts</button>
+        <button aria-pressed="false" data-menu="drinks">Drinks</button>
+      </div>
+      <div class="menu-grid">
+        <div id="menu-list"></div>
+        <div class="tasting">
+          <div class="tasting-card">
+            <div class="orbit"><img src="assets/diavola.webp" alt="" class="static-pie"></div>
+            <div class="taste-controls">
+              <button class="circle" data-rotate="-1" aria-label="Previous featured pizza"><svg class="icon"><use href="#prev"/></svg></button>
+              <div><p id="taste-name" class="script">Hot Honey</p>
+              <button type="button" class="add" id="taste-add">Add for $23</button></div>
+              <button class="circle" data-rotate="1" aria-label="Next featured pizza"><svg class="icon"><use href="#next"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Please let us know about any allergies before ordering. We use a shared kitchen and oven.</p>
+    </section>
+    <section class="story red" id="story">
+      <div class="wrap story-grid section">
+        <div class="photo-stack">
+          <img src="assets/dough.webp" alt="Hands stretching a floured round of pizza dough" loading="lazy" width="622" height="622">
+          <img src="assets/fire.webp" alt="Pizza baking beside the wood fire" loading="lazy" width="622" height="622">
+        </div>
+        <div>
+          <p class="script">Our story</p>
+          <h2>Two days.<br> Ninety seconds.</h2>
+          <p>Forno means oven. Ours sits in the middle of a little corner restaurant in Williamsburg, close enough to the tables that you can hear the logs crackle.</p>
+          <p>We give our dough two days to rise. Then we stretch it by hand, spoon on crushed San Marzano tomatoes and slide it into the fire. Ninety seconds later, the edges puff up and blister. That first slice is best eaten folded, straight out of the oven.</p>
+          <button class="pill yellow" data-book><svg class="icon"><use href="#calendar"/></svg>Book a Table</button>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap gallery" id="gallery">
+      <h2>Inside Forno</h2><div class="gallery-spot" aria-hidden="true"></div>
+      <div class="pictures">
+        <button class="reveal" aria-label="Enlarge the dining room photograph"><img loading="lazy" src="assets/room.webp" width="622" height="622" alt="Afternoon light in the dining room"></button>
+        <button class="reveal" aria-label="Enlarge the wood oven photograph"><img loading="lazy" src="assets/fire.webp" width="622" height="622" alt="The wood-fired oven in action"></button>
+        <button class="reveal" aria-label="Enlarge the dinner photograph"><img loading="lazy" src="assets/dinner.webp" width="622" height="622" alt="Sharing a Margherita and a round of spritzes"></button>
+        <button class="reveal" aria-label="Enlarge the dough photograph"><img loading="lazy" src="assets/dough.webp" width="622" height="622" alt="Stretching our 48-hour dough by hand"></button>
+      </div>
+      <div class="parties">
+        <svg aria-hidden="true"><use href="#oven"/></svg>
+        <div><h3>Private dining</h3><p>For birthdays, team dinners and other good excuses to share a pie. Gather 9–30 guests for a family-style feast with the dining room to yourselves.</p></div>
+        <button class="pill dark" data-event><svg class="icon"><use href="#mail"/></svg>Plan an Event</button>
+      </div>
+    </section>
+    <section id="visit">
+      <div class="wrap section visit-grid">
+        <div>
+          <h2>Visit us</h2>
+          <p>Berry Street &amp; N 7th Street<br>Williamsburg, Brooklyn, NY 11249</p>
+          <a class="pill dark" href="https://www.google.com/maps/search/?api=1&amp;query=Berry+Street+and+North+7th+Street+Brooklyn+NY" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg>Get Directions</a>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <dl><dt>Mon – Thu</dt><dd>5 – 10 pm</dd><dt>Friday</dt><dd>5 – 11 pm</dd><dt>Saturday</dt><dd>Noon – 11 pm</dd><dt>Sunday</dt><dd>Noon – 10 pm</dd></dl>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <p><a href="tel:+17185550148">(718) 555-0148</a><br><a href="mailto:ciao@forno.example">ciao@forno.example</a></p>
+          <button class="pill dark" data-book><svg class="icon"><use href="#calendar"/></svg>Book a Table</button>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="wrap section faq">
+      <div><h2>Good to know</h2><div class="faq-spot" aria-hidden="true"></div></div>
+      <div>
+        <details><summary>Do you take walk-ins?</summary><p>Yes, we keep tables open for walk-ins every day. For the shortest wait, come by before 6 pm or join us for a weekend lunch.</p></details>
+        <details><summary>Can I order a pizza to go?</summary><p><a class="inline" href="#menu">Order online for pickup</a> up to seven days ahead, or order at the counter. Pay when you collect your food. We serve whole 12-inch pies.</p></details>
+        <details><summary>Do you have vegan or gluten-free options?</summary><p>Our Marinara is vegan, and we can leave the cheese off other pies. Our dough contains wheat and all our pizzas share one oven. We can’t offer a gluten-free crust.</p></details>
+        <details><summary>Can I bring a large group?</summary><p>We seat up to eight at a regular table. For groups of 9 to 30, <button class="inline" data-event>plan a private dinner</button> and we’ll work out a menu together.</p></details>
+        <details><summary>Is the dining room accessible?</summary><p>There’s a step-free entrance on Berry Street and an accessible restroom on the same floor. Tell us about any seating needs when you book.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="red">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="logo" href="#home" aria-label="Forno home"><svg aria-hidden="true"><use href="#flame"/></svg>Forno</a>
+        <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#visit">Visit Us</a><a href="#faq">FAQs</a></nav>
+        <button class="pill book" data-book>Book a Table</button>
+      </div>
+      <div class="fine-print">
+        <span>© Forno Pizzeria <span id="year"></span></span>
+        <span>Forno is a fictional restaurant. No real food or charges.</span>
+        <button class="inline" data-visits>My Visits</button>
+        <button class="inline" id="staff" hidden>Staff dashboard</button>
+        <button class="inline" id="motion">Pause animation</button>
+      </div>
+    </div>
+  </footer>
+  <p class="toast" role="status" hidden></p>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <button type="button" class="close circle" aria-label="Close cart"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="cart-title">Your cart</h2>
+    <p class="quiet">Pickup at Forno · Williamsburg, Brooklyn</p>
+    <div id="cart-lines"></div>
+    <div id="cart-bill"></div>
+    <div class="cart-actions">
+      <button class="pill dark" id="checkout">Checkout</button>
+      <button type="button" class="inline" id="shop">Back to menu</button>
+    </div>
+  </dialog>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <button type="button" class="close circle" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="booking-title">Book a table</h2>
+    <form id="request-form">
+      <p id="intro"></p>
+      <div class="fields">
+        <label id="party-field">Guests<select id="party" name="party" required></select></label>
+        <label id="date-field">Date<input type="date" id="date" name="date" required></label>
+        <label class="wide"><span id="time-label">Time</span><select id="time" name="start" required></select></label>
+        <p class="wide quiet" id="availability" aria-live="polite"></p>
+        <label class="wide">Name<input name="name" autocomplete="name" required maxlength="70" pattern=".*\S.*" title="Please enter a name"></label>
+        <label class="wide">Email<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+        <label id="phone-field" class="wide">Phone<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+        <label class="wide">Special requests (optional)<textarea name="notes" rows="2" maxlength="400" placeholder="Occasion, dietary needs or accessibility"></textarea></label>
+      </div>
+      <div id="review"></div>
+      <p class="quiet" id="policy"></p>
+      <p class="error" id="form-error" role="alert" hidden></p>
+      <button class="pill dark submit" type="submit">Confirm Reservation</button>
+      <div class="form-links">
+        <button class="inline" data-switch type="button">Planning for 9 or more?</button>
+        <button class="inline" data-visits type="button">My Visits</button>
+      </div>
+    </form>
+    <div id="saved" hidden>
+      <div id="receipt"></div>
+      <div class="saved-buttons">
+        <button class="pill dark" data-visits>My Visits</button>
+        <button class="inline" type="button" id="done">Done</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="visits" aria-labelledby="visits-title">
+    <button type="button" class="close circle" aria-label="Close visits"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="visits-title">My visits</h2>
+    <div class="log-controls">
+      <label hidden>Service date <input id="staff-day" type="date"></label>
+      <button class="inline" id="refresh">Refresh</button>
+      <button class="inline" id="switch-view" hidden>Staff dashboard</button>
+    </div>
+    <p class="error" id="visits-error" role="alert" hidden></p>
+    <div id="log"></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Cancel booking?</h2>
+    <p id="confirm-body"></p>
+    <div class="saved-buttons">
+      <button class="close pill dark">Keep it</button>
+      <button class="inline" id="proceed">Yes, cancel</button>
+    </div>
+  </dialog>
+  <dialog id="lightbox" aria-label="Photo gallery">
+    <button type="button" class="close circle" aria-label="Close gallery"><svg class="icon"><use href="#close"/></svg></button>
+    <img alt="">
+    <div class="gallery-controls">
+      <button class="circle" aria-label="Previous photo" data-photo="-1"><svg class="icon"><use href="#prev"/></svg></button>
+      <p aria-live="polite"></p>
+      <button class="circle" aria-label="Next photo" data-photo="1"><svg class="icon"><use href="#next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
