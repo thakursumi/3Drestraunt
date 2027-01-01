@@ -13,7 +13,7 @@ An interactive restaurant site built with a WebGL dining experience, a Cloudflar
 
 Use Node 24 or newer. Run `npm run build` and `npm test`. Run `npm run dev` for a local preview on port 4173. The local developer preview uses a mock manager and a separate in-memory SQLite database that resets on restart. Never deploy the development server.
 
-The build assembles the Worker, its embedded assets, the Sites manifest and SQL migrations in `dist/`. The site uses the existing Sites identity headers and database binding DB. Keep the private access policy. The hosted manager email is configured in the FORNO_MANAGER environment secret. Do not trust identity headers on a host without the platform's authenticated gateway.
+The build assembles the Worker, its embedded assets, any `.openai` configuration and SQL migrations in `dist/`. The site uses the existing Sites identity headers and database binding DB. Keep the private access policy. The hosted manager email is configured in the FORNO_MANAGER environment secret. Do not trust identity headers on a host without the platform's authenticated gateway.
 
 ## Configuration
 
